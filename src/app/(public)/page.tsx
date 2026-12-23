@@ -6,7 +6,6 @@ import { Rally } from "@/components/home/rally";
 import { Story } from "@/components/home/story";
 import { Walk } from "@/components/home/walk";
 import { buttonStyles, textLink } from "@/components/ui/button";
-import { Placeholder } from "@/components/ui/placeholder";
 import { enquireHref, site } from "@/lib/site";
 
 export default function HomePage() {
@@ -15,7 +14,7 @@ export default function HomePage() {
     { label: "Phone", value: <a href={site.phone.href} className={textLink}>{site.phone.display}</a> },
     { label: "Email", value: <a href={`mailto:${site.email}`} className={textLink}>{mailbox}@<wbr />{mailDomain}</a> },
     { label: "Address", value: site.address },
-    { label: "Training hours", value: site.trainingHours ?? <Placeholder>Training hours</Placeholder> },
+    ...(site.trainingHours ? [{ label: "Training hours", value: site.trainingHours }] : []),
   ];
 
   return (
@@ -53,7 +52,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <section id="contact" aria-labelledby="contact-title" className="on-lime section-space relative -mt-8 rounded-t-[2rem] lg:rounded-t-[3rem]">
+      <section id="contact" aria-labelledby="contact-title" className="on-lime section-space relative -mt-8 lg:-mt-12 -scroll-mt-20 rounded-t-[2rem] lg:rounded-t-[3rem]">
         <div className="wrap grid gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
             <h2 id="contact-title" className="type-heading">Ask about batches</h2>

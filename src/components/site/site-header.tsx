@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { buttonStyles } from "@/components/ui/button";
-import { Logo } from "@/components/ui/placeholder";
+import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/cn";
 import { enquireHref, navLinks } from "@/lib/site";
 
@@ -48,7 +48,7 @@ export function SiteHeader() {
         place === "hidden" && "-translate-y-full",
       )}
     >
-      <div className="wrap flex h-18 items-center justify-between gap-8">
+      <div className="wrap flex h-18 items-center justify-between gap-3 lg:gap-8">
         <Link href="/"><Logo /></Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-8">

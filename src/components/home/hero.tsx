@@ -7,14 +7,16 @@ import { Hall } from "./hall";
 
 export const Hero = () => (
   <section aria-labelledby="hero-title" className="hero on-violet">
-    <div className="sticky top-0 h-svh min-h-[36rem] overflow-clip">
-      {/* The hall's vanishing point sits behind the figure: centred on a phone, to the right on a desktop. */}
-      <div className="absolute inset-y-0 left-1/2 w-[max(240vw,190svh)] -translate-x-1/2 lg:left-[70%] lg:w-[max(150vw,190svh)]">
+    <div className="hero-stage">
+      <div className="hero-hall-place">
         <Hall className="hero-hall size-full origin-[50%_51%]" />
       </div>
+      {/* Keeps the lamps out from behind the menu. */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-36 bg-linear-to-b from-violet from-55% to-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-violet from-45% to-transparent to-66% short:block" />
 
       <div className="wrap relative flex h-full flex-col lg:justify-center">
-        <div className="hero-copy relative z-10 max-w-[38rem] pt-24 lg:max-w-[46%] lg:pt-14">
+        <div className="hero-copy relative z-10 max-w-[38rem] pt-24 short:pt-18 lg:max-w-[46%] lg:pt-14">
           <h1 id="hero-title" className="type-display">From first grip to match day</h1>
           <p className="mt-4 max-w-[31rem] type-lead text-soft lg:mt-6">
             Badminton coaching in {site.address} with {site.mentor}: sound technique, steady discipline and a calm head under pressure.
@@ -28,7 +30,7 @@ export const Hero = () => (
         </div>
       </div>
 
-      <div className="hero-figure absolute bottom-0 left-1/2 aspect-[440/924] -translate-x-1/2 lg:left-[70%]">
+      <div className="hero-figure absolute -bottom-3 aspect-[440/924]">
         <div className="hero-figure-move relative size-full origin-bottom">
           <Image
             src={soumya}

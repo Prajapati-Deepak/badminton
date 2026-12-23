@@ -1,6 +1,6 @@
 /**
- * The facts the owner still has to supply are null. While one is null the site shows a
- * dashed placeholder in its place; fill it in here and every page picks it up.
+ * Two facts are still to come from the owner. Until they are filled in here, the site goes by
+ * the mentor's name and leaves the training hours out.
  */
 export const site: {
   academyName: string | null;
@@ -18,8 +18,8 @@ export const site: {
   trainingHours: null,
 };
 
-export const siteTitle = `Badminton coaching by ${site.mentor}`;
-export const siteDescription = `Badminton coaching led by ${site.mentor}: sound fundamentals, steady discipline, and the temperament to perform under pressure.`;
+export const siteTitle = site.academyName ?? `${site.mentor} | Badminton coaching in ${site.address}`;
+export const siteDescription = `Badminton coaching in ${site.address} with ${site.mentor}, for beginners, regular players and competitors. Ask about batches.`;
 
 export const navLinks = [
   { label: "Mentor", href: "/#mentor" },

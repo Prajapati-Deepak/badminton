@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/ui/placeholder";
+import { Logo } from "@/components/ui/logo";
 import { accountLinks, navLinks, site } from "@/lib/site";
 
 const columns = [

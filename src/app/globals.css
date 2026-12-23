@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@custom-variant wide (@media (min-aspect-ratio: 5/4));
+/* A phone held sideways. */
+@custom-variant short (@media (max-height: 34rem));
+
 @theme {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   /* The coach's shirt, the racket, and the bibs the young players wear. */
@@ -83,10 +87,25 @@
  */
 @layer components {
   /* Hero: the stage holds while the next section slides up over it. */
-  .hero { height: 200svh; view-timeline: --hero; view-timeline-inset: 0px; }
-  .hero + * { margin-top: -100svh; }
+  .hero { view-timeline: --hero; view-timeline-inset: 0px; }
+  .hero-stage { position: relative; height: 100svh; min-height: 36rem; overflow: clip; }
+  @media (min-height: 34.01rem) {
+    .hero { height: 200svh; }
+    .hero-stage { position: sticky; top: 0; }
+    .hero + * { margin-top: -100svh; }
+  }
   .hero-figure { height: min(calc(100svh - 25rem), 128vw); min-height: 15rem; }
   @media (min-width: 64rem) { .hero-figure { height: min(calc(100svh - 7rem), 54rem); } }
+
+  /* The hall's vanishing point sits behind the figure: centred on a phone, to the right on a wide screen. */
+  .hero-hall-place { position: absolute; top: max(0px, 25.5rem - 55svh); left: 50%; height: 100%; width: max(240vw, 190svh); translate: -50%; }
+  .hero-figure { left: 50%; translate: -50%; }
+  @media (min-width: 64rem) { .hero-hall-place { top: 0; left: 70%; width: max(150vw, 190svh); } .hero-figure { left: 70%; } }
+  @media (max-height: 34rem) and (min-aspect-ratio: 5/4) {
+    .hero-stage { min-height: 22rem; }
+    .hero-hall-place { top: 0; left: 76%; }
+    .hero-figure { left: 76%; height: calc(100% - 3.5rem); min-height: 0; }
+  }
 
   /* On a phone the lamps pass behind the words, so they burn low. */
   .lamps { opacity: 0.2; }
@@ -103,6 +122,7 @@
   }
 
   .walk-shade { display: none; }
+  .walk-photo { width: 100%; max-height: 80svh; }
   .walk-caption + .walk-caption { margin-top: 1.5rem; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -134,7 +154,7 @@
       @media (min-aspect-ratio: 157/100) { .walk { height: 320lvh; } }
       .walk-stage { position: sticky; top: 0; height: 100lvh; overflow: clip; }
       .walk-window { position: absolute; inset: 0; animation: open linear both; animation-timeline: --walk; animation-range: entry 35% entry 100%; }
-      .walk-photo { position: absolute; top: 0; left: 0; height: 100%; width: max(100vw, 157lvh); max-width: none; animation: walk-along linear both; animation-timeline: --walk; animation-range: contain 6% contain 96%; }
+      .walk-photo { position: absolute; top: 0; left: 0; height: 100%; max-height: none; width: max(100vw, 157lvh); max-width: none; animation: walk-along linear both; animation-timeline: --walk; animation-range: contain 6% contain 96%; }
       .walk-shade { display: block; }
       .walk-copy { position: absolute; inset: 0; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: 6.5rem 2.5rem; }
       .walk-captions { display: grid; }

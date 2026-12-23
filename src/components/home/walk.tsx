@@ -10,7 +10,7 @@ const principles = [
 
 /** The training photo opens to the full screen; on a phone the view then walks along the line of players. */
 export const Walk = () => (
-  <section id="approach" aria-labelledby="approach-title" className="on-night">
+  <section id="approach" aria-labelledby="approach-title" className="on-night -scroll-mt-20">
     <div className="walk">
       <div className="walk-stage">
         <div className="walk-window">
@@ -21,11 +21,11 @@ export const Walk = () => (
             sizes="(max-aspect-ratio: 157/100) 157vh, 100vw"
             className="walk-photo object-cover object-[50%_80%]"
           />
-          <div aria-hidden="true" className="walk-shade absolute inset-0 bg-[linear-gradient(to_top,rgb(21_13_46/0.96),rgb(21_13_46/0.72)_24%,rgb(21_13_46/0)_52%,rgb(21_13_46/0)_62%,rgb(21_13_46/0.72)_88%)]" />
+          <div aria-hidden="true" className="walk-shade absolute inset-0 bg-[linear-gradient(to_top,rgb(15_9_33/0.92),rgb(15_9_33/0.66)_20%,rgb(15_9_33/0)_42%,rgb(15_9_33/0)_66%,rgb(15_9_33/0.62)_88%)]" />
         </div>
-        <div className="walk-copy wrap py-14">
+        <div className="walk-copy wrap py-14 short:pt-8!">
           <h2 id="approach-title" className="max-w-[15ch] type-heading">Good strokes are only half of the training</h2>
-          <ul className="walk-captions max-w-[34rem] max-lg:mt-8">
+          <ul className="walk-captions mt-8 max-w-[34rem]">
             {principles.map((p, i) => (
               <li key={p.title} className="walk-caption" style={{ "--i": i }}>
                 <h3 className="type-title">{p.title}</h3>

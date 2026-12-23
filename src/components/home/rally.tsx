@@ -96,29 +96,29 @@ export function Rally() {
   }
 
   return (
-    <section ref={section} id="strokes" aria-labelledby="strokes-title" className="on-night relative motion-safe:h-[560svh]">
-      <div className="sticky top-0 h-svh min-h-[34rem] overflow-clip">
+    <section ref={section} id="strokes" aria-labelledby="strokes-title" className="on-night relative -scroll-mt-20 motion-safe:h-[560svh]">
+      <div className="sticky top-0 h-svh min-h-[20rem] overflow-clip">
         <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,var(--color-night)_30%,transparent_46%)] lg:bg-[linear-gradient(to_right,rgb(21_13_46/0.94)_22%,transparent_44%)]" />
-        <div className="wrap relative flex h-full flex-col justify-between pt-20 pb-5 lg:pt-28 lg:pb-12">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,var(--color-night)_18rem,transparent_26rem)] wide:bg-[linear-gradient(to_right,rgb(21_13_46/0.95)_28%,transparent_50%)]" />
+        <div className="wrap relative flex h-full flex-col justify-between pt-20 pb-5 lg:pt-28 lg:pb-12 short:pt-5 short:pb-3">
           <div className="max-w-[24rem]">
             <h2 id="strokes-title" className="type-heading">Five shots, one rally</h2>
-            <p className="mt-3 text-soft max-lg:hidden">Every shot sets up the next. Scroll to play the point, or pick a shot.</p>
+            <p className="mt-3 text-soft max-lg:hidden short:hidden">Every shot sets up the next. Scroll to play the point, or pick a shot.</p>
           </div>
 
-          <div className="grid gap-5 lg:max-w-[25rem]">
+          <div className="grid gap-5 wide:max-w-[25rem] short:max-w-[22rem] short:gap-2.5">
             <div className="grid items-end">
               {rally.map((shot, i) => (
                 <div
                   key={shot.id}
                   className={cn(
-                    "col-start-1 row-start-1 self-end transition-[opacity,transform] duration-300 ease-out",
-                    i === active ? "opacity-100" : cn("pointer-events-none opacity-0", i > active ? "translate-y-4" : "-translate-y-4"),
+                    "col-start-1 row-start-1 self-end transition-[opacity,transform] ease-out",
+                    i === active ? "opacity-100 delay-100 duration-300" : cn("pointer-events-none opacity-0 duration-100", i > active ? "translate-y-4" : "-translate-y-4"),
                   )}
                 >
                   <h3 className="type-title text-lime">{shot.label}</h3>
                   <p className="mt-1.5 lg:text-lg">{shot.text}</p>
-                  <p className="mt-1.5 text-soft">{shot.when}</p>
+                  <p className="mt-1.5 text-soft short:hidden">{shot.when}</p>
                 </div>
               ))}
             </div>
@@ -126,7 +126,7 @@ export function Rally() {
               <span ref={speed} className="min-w-[1.9ch] font-display text-[2.25rem] leading-none font-bold text-ink">{Math.round(rally[0].path[0].speed)}</span>
               km/h, slowing as it flies
             </p>
-            <div role="group" aria-label="Choose a shot" className="grid grid-cols-5 gap-1.5 sm:gap-2">
+            <div role="group" aria-label="Choose a shot" className="grid grid-cols-[1fr_1fr_1.35fr_1fr_1.15fr] gap-1.5 sm:gap-2">
               {rally.map((shot, i) => (
                 <button
                   key={shot.id}

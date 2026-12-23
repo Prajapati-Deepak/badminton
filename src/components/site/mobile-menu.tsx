@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, type MouseEvent, type RefObject } from "react";
 import { buttonStyles } from "@/components/ui/button";
-import { Logo } from "@/components/ui/placeholder";
+import { Logo } from "@/components/ui/logo";
 import { accountLinks, enquireHref, navLinks } from "@/lib/site";
 
 export function MobileMenu({

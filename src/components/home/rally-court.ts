@@ -44,7 +44,7 @@ export function stateAt(progress: number) {
 }
 
 export function drawRally(ctx: CanvasRenderingContext2D, w: number, h: number, progress: number) {
-  const isWide = w >= 1024;
+  const isWide = w >= 1.25 * h;
   const views = isWide ? wide : tall;
   const now = stateAt(progress);
   const { step, within } = now;

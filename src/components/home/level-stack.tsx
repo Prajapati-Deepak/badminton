@@ -32,7 +32,7 @@ function Reach({ stroke }: { stroke: keyof typeof launches }) {
 const look: Record<LevelId, { surface: string; photo: StaticImageData; alt: string; crop: string }> = {
   student: { surface: "on-lime", photo: grip, alt: "Soumya guiding a young boy’s racket arm while other children wait behind", crop: "object-[50%_92%]" },
   athlete: { surface: "on-lilac", photo: band, alt: "A player lunging against a resistance band held by a coach", crop: "object-[55%_78%]" },
-  champion: { surface: "on-orange", photo: trophies, alt: "Five young players in a row, each holding a trophy and a certificate", crop: "object-[45%_55%] origin-[46%_62%] scale-[1.32]" },
+  champion: { surface: "on-orange", photo: trophies, alt: "Five young players in a row, each holding a trophy and a certificate", crop: "object-[45%_40%] origin-[72%_50%] scale-110" },
 };
 
 export const LevelStack = () => (
@@ -41,8 +41,8 @@ export const LevelStack = () => (
       const { surface, photo, alt, crop } = look[level.id];
       return (
         <li key={level.id} className="stack-item" style={{ "--i": i }}>
-          <article className={cn("stack-card grid grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-[1.75rem] p-3 lg:grid-cols-2 lg:grid-rows-1 lg:rounded-[2.25rem] lg:p-4", surface)}>
-            <div className="relative min-h-40 overflow-hidden rounded-[1.25rem] lg:order-2 lg:rounded-[1.5rem]">
+          <article className={cn("stack-card grid grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-[1.75rem] p-3 lg:grid-cols-2 lg:grid-rows-1 short:min-h-0! short:grid-cols-2 short:grid-rows-1 lg:rounded-[2.25rem] lg:p-4", surface)}>
+            <div className="relative min-h-40 overflow-hidden rounded-[1.25rem] short:order-2 lg:order-2 lg:rounded-[1.5rem]">
               <Image src={photo} alt={alt} fill placeholder="blur" sizes="(min-width: 1024px) 42rem, 100vw" className={cn("object-cover", crop)} />
             </div>
             <div className="flex flex-col justify-between gap-5 px-2 pt-5 pb-2 lg:px-8 lg:py-7">

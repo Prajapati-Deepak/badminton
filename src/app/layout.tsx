@@ -1,15 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import { siteDescription, siteTitle } from "@/lib/site";
+import { site, siteDescription, siteTitle } from "@/lib/site";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const heading = Funnel_Display({ subsets: ["latin"], variable: "--font-heading" });
 const body = Funnel_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
-  title: { default: siteTitle, template: `%s | ${siteTitle}` },
+  metadataBase: new URL(siteUrl),
+  title: { default: siteTitle, template: `%s | ${site.academyName ?? site.mentor}` },
   description: siteDescription,
+  openGraph: { type: "website", locale: "en_IN", siteName: site.academyName ?? site.mentor, title: siteTitle, description: siteDescription },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#5a34d6" };
 

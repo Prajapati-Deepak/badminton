@@ -12,7 +12,7 @@ const starts = paragraphs.map((_, i) => paragraphs.slice(0, i).join(" ").split("
 
 /** Soumya's own words, each lighting up as the reader reaches it. */
 export const Story = () => (
-  <section id="mentor" aria-labelledby="mentor-title" className="on-night relative z-10 rounded-t-[2rem] lg:rounded-t-[3rem]">
+  <section id="mentor" aria-labelledby="mentor-title" className="on-night relative z-10 -scroll-mt-20 rounded-t-[2rem] lg:rounded-t-[3rem]">
     <div className="wrap grid gap-x-20 gap-y-10 py-[clamp(4.5rem,3rem+6vw,9rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div className="lg:sticky lg:top-24 lg:self-start">
         <div className="drift overflow-hidden rounded-[1.75rem]">

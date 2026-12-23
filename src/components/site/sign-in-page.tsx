@@ -3,7 +3,7 @@ import Link from "next/link";
 import soumya from "@/assets/soumya-cutout.png";
 import { Hall } from "@/components/home/hall";
 import { textLink } from "@/components/ui/button";
-import { Logo } from "@/components/ui/placeholder";
+import { Logo } from "@/components/ui/logo";
 import { SignInForm } from "./sign-in-form";
 
 const copy = {
